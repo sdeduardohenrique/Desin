@@ -1,0 +1,1628 @@
+:root {
+    --primary-red: #ff0055;
+    --dark-bg: #0f0f0f;
+    --card-bg: #1a1a1a;
+    --accent-orange: #ff4d00;
+    --gradient-primary: linear-gradient(135deg, #ff0055 0%, #ff4d00 100%);
+    --gold: #D4AF37;
+    --white: #FFFFFF;
+    --text-light: #e0e0e0;
+    --text-muted: #999999;
+    --container-width: 1200px;
+    --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--primary-red);
+}
+
+.accent {
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+/* Typography */
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--white);
+    box-shadow: 0 10px 30px rgba(255, 0, 85, 0.3);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(255, 0, 85, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    padding: 0.8rem 2rem;
+    backdrop-filter: blur(10px);
+}
+
+/* Header */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-center h2 {
+    display: inline-block;
+}
+
+.italic {
+    color: var(--primary-red);
+    font-style: italic;
+    background: none;
+    -webkit-text-fill-color: initial;
+}
+
+section {
+    position: relative;
+    z-index: 2;
+    padding: 8rem 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, rgba(255, 0, 85, 0.03) 0%, transparent 70%);
+}
+
+.anvisa-logo img {
+    height: 60px;
+    width: auto;
+    background: transparent;
+    padding: 0;
+}
+
+.formula-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.formula-card {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.formula-card:hover {
+    background: rgba(255, 0, 85, 0.03);
+    border-color: rgba(255, 0, 85, 0.2);
+    transform: translateY(-10px);
+}
+
+.formula-card .icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 0, 85, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.formula-card i {
+    color: var(--primary-red);
+    width: 28px;
+    height: 28px;
+}
+
+.formula-card h4 {
+    font-size: 1.1rem;
+    color: var(--white);
+    margin: 0;
+}
+
+@media (max-width: 968px) {
+    .formula-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .formula-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.zoom-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.5);
+    transition: var(--transition);
+}
+
+.zoom-container:hover img {
+    transform: scale(1.6);
+}
+
+.ingredients-detailed {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-height: 800px;
+    overflow-y: auto;
+    padding-right: 1.5rem;
+}
+
+/* Custom Scrollbar for ingredients */
+.ingredients-detailed::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ingredients-detailed::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.ingredients-detailed::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 10px;
+}
+
+.ingredient-item h4 {
+    color: var(--primary-red);
+    font-size: 1.25rem;
+    margin-bottom: 0.8rem;
+    background: none;
+    -webkit-text-fill-color: initial;
+    display: block;
+}
+
+.ingredient-item p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.formula-detailed .btn {
+    margin: 0 auto;
+}
+
+@media (max-width: 968px) {
+    .formula-grid-detailed {
+        grid-template-columns: 1fr;
+    }
+
+    .ingredients-detailed {
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+}
+
+.formula-content h2 {
+    color: var(--white);
+}
+
+.kit-name {
+    color: var(--white);
+}
+
+.warranty p {
+    color: var(--text-muted);
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 2.5rem 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--primary-red);
+}
+
+/* Hero Section */
+.hero {
+    padding: 14rem 0 10rem;
+    background: radial-gradient(circle at center, rgba(220, 0, 70, 0.05) 0%, #0a0a0a 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    color: var(--white);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+
+.trust-badges {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.trust-badges span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.trust-badges i {
+    width: 16px;
+    color: var(--primary-red);
+}
+
+/* CSS Product Art - Advanced Supplement Bottle */
+.css-bottle-container {
+    position: relative;
+    width: 280px;
+    height: 440px;
+    transform: rotate(8deg);
+    animation: bottleFloat 6s ease-in-out infinite;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bottle-cap {
+    width: 150px;
+    height: 55px;
+    background: linear-gradient(to right, #2a000d, #52001a, #2a000d);
+    border-radius: 12px 12px 4px 4px;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.cap-ribs {
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(90deg,
+            transparent,
+            transparent 3px,
+            rgba(0, 0, 0, 0.3) 3px,
+            rgba(0, 0, 0, 0.3) 6px);
+}
+
+.bottle-shoulder {
+    width: 210px;
+    height: 40px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: none;
+    border-radius: 50px 50px 0 0;
+    margin-bottom: -1px;
+}
+
+.bottle-body {
+    width: 230px;
+    height: 350px;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0.1) 0%,
+            rgba(255, 255, 255, 0.05) 50%,
+            rgba(255, 255, 255, 0.1) 100%);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0 0 40px 40px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+.bottle-label {
+    width: 100%;
+    background: linear-gradient(to bottom, #111, #0a0a0a);
+    padding: 2.5rem 0.5rem;
+    text-align: center;
+    border-top: 3px solid var(--primary-red);
+    border-bottom: 3px solid var(--primary-red);
+    position: relative;
+    margin-top: 3rem;
+    z-index: 5;
+}
+
+.label-logo {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.label-logo span {
+    color: var(--primary-red);
+}
+
+.label-tag {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--primary-red);
+    letter-spacing: 2px;
+    margin-top: 0.2rem;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.label-details {
+    margin-top: 1.5rem;
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+}
+
+.bottle-badge {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: #111;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    min-width: 80px;
+    border: 1px solid #ddd;
+}
+
+.bottle-badge small {
+    font-size: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.bottle-badge strong {
+    font-size: 1.2rem;
+    line-height: 1;
+    margin: 2px 0;
+}
+
+/* More Intensive Internal Pills */
+.internal-pills {
+    position: absolute;
+    bottom: -10px;
+    width: 100%;
+    height: 140px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 10px;
+    filter: blur(0.5px);
+}
+
+.ipill {
+    width: 32px;
+    height: 14px;
+    background: linear-gradient(to right, #f8f8f8 50%, #ff6a00 50%);
+    border-radius: 12px;
+    opacity: 0.9;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ip1 {
+    transform: rotate(15deg) translateY(20px);
+}
+
+.ip2 {
+    transform: rotate(-35deg) translateY(30px);
+}
+
+.ip3 {
+    transform: rotate(70deg) translateY(10px);
+}
+
+.ip4 {
+    transform: rotate(-15deg) translateY(40px);
+}
+
+.ip5 {
+    transform: rotate(20deg) translateY(15px);
+}
+
+.ip6 {
+    transform: rotate(110deg) translateY(25px);
+}
+
+.ip7 {
+    transform: rotate(-25deg) translateY(35px);
+}
+
+.ip8 {
+    transform: rotate(45deg) translateY(5px);
+}
+
+.ip9 {
+    transform: rotate(-80deg) translateY(20px);
+}
+
+.ip10 {
+    transform: rotate(10deg) translateY(30px);
+}
+
+/* Outer Floating Pills (Reference Style) */
+.pc1 {
+    top: -20%;
+    left: -20%;
+    transform: rotate(35deg);
+    animation: pillFloat1 9s infinite;
+}
+
+.pc2 {
+    top: 90%;
+    left: 100%;
+    transform: rotate(-15deg);
+    animation: pillFloat2 11s infinite;
+}
+
+.pc3 {
+    top: 30%;
+    left: -100px;
+    transform: rotate(120deg);
+    animation: pillFloat1 13s infinite reverse;
+}
+
+.pc4 {
+    top: 5%;
+    left: 110%;
+    transform: rotate(-55deg);
+    animation: pillFloat2 16s infinite;
+}
+
+.pc5 {
+    top: 75%;
+    left: -60px;
+    transform: rotate(25deg);
+    animation: pillFloat1 10s infinite;
+}
+
+@keyframes bottleFloat {
+
+    0%,
+    100% {
+        transform: rotate(8deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(6deg) translateY(-25px);
+    }
+}
+
+/* Glass Reflex */
+.bottle-body::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 10%;
+    width: 20%;
+    height: 90%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.2), transparent);
+    z-index: 2;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+/* Benefits Bar Modernized */
+.benefits-bar {
+    background: var(--gradient-primary);
+    padding: 1rem 0;
+    color: var(--white);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(255, 0, 85, 0.2);
+}
+
+.bar-grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.bar-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.bar-item i {
+    width: 20px;
+}
+
+/* Formula Section */
+.formula {
+    padding: 8rem 0;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.formula-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+}
+
+.ingredient-list {
+    list-style: none;
+    margin: 2rem 0;
+}
+
+.ingredient-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1rem;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay {
+    transition-delay: 0.2s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.4s;
+}
+
+/* Sales Section Refined */
+.sales {
+    background-color: var(--dark-bg);
+    padding: 10rem 0;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sales-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.sales-header h2 {
+    color: var(--white);
+    font-size: 2.8rem;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.sales-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.sales-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.sales-image img {
+    width: 100%;
+}
+
+.kit-badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.75rem;
+    box-shadow: 0 10px 20px rgba(255, 0, 85, 0.3);
+    z-index: 10;
+}
+
+.option-header {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    padding: 1.2rem;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 20px 20px 0 0;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: none;
+}
+
+.kit-options {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 0 0 20px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.kit-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.kit-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 0, 85, 0.2);
+    transform: translateX(5px);
+}
+
+.kit-card.selected {
+    border-color: var(--primary-red);
+    background-color: rgba(255, 0, 85, 0.08);
+    box-shadow: 0 0 25px rgba(255, 0, 85, 0.2);
+}
+
+.kit-card input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    margin-right: 1.5rem;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.kit-card input[type="radio"]:checked {
+    border-color: var(--primary-red);
+}
+
+.kit-card input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: var(--primary-red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-red);
+}
+
+.kit-info {
+    flex-grow: 1;
+}
+
+.kit-name {
+    display: block;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.kit-price {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--primary-red);
+    font-weight: 800;
+}
+
+.kit-price small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.kit-discount {
+    background-color: #ff5252;
+    color: var(--white);
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Benefits Grid Refining Alignment */
+.benefits-section .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.benefits-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem 2rem;
+    margin: 5rem 0;
+}
+
+.benefit-cta-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 4rem;
+    width: 100%;
+}
+
+.trust-icons-benefits {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.icon-wrapper {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    border: 1px solid rgba(255, 0, 85, 0.1);
+    box-shadow: inset 0 0 20px rgba(255, 0, 85, 0.05);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2.5rem;
+    position: relative;
+}
+
+.icon-wrapper svg {
+    width: 40px !important;
+    height: 40px !important;
+    color: var(--primary-red);
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 85, 0.5));
+}
+
+.benefit-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--white);
+    font-weight: 700;
+}
+
+.benefit-card h4 span {
+    color: var(--primary-red);
+}
+
+.trust-icons-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.trust-icons-benefits i {
+    width: 16px;
+    color: var(--primary-red);
+}
+
+.sales-footer {
+    margin-top: 2rem;
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+}
+
+.trust-icons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.trust-icons span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Warranty Section Refined */
+.warranty {
+    padding: 8rem 0;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--dark-bg);
+}
+
+.warranty-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.warranty-side {
+    width: 280px;
+    height: 480px;
+    background: var(--gradient-primary);
+    box-shadow: 0 0 50px rgba(255, 0, 85, 0.2);
+    border-radius: 140px;
+    opacity: 1;
+    position: absolute;
+    z-index: 1;
+}
+
+/* Particles */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 15s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-1000px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.warranty-side.left {
+    left: -150px;
+}
+
+.warranty-side.right {
+    right: -150px;
+}
+
+@media (max-width: 1200px) {
+    .warranty-side {
+        display: none;
+    }
+}
+
+.warranty-content {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    padding: 0 2rem;
+}
+
+.warranty-badge-animated {
+    margin-bottom: 4rem;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.badge-circle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-circle svg {
+    animation: rotate 15s linear infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 0, 85, 0.3));
+}
+
+.badge-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(255, 0, 85, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.badge-number {
+    position: absolute;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: white;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.badge-icon svg {
+    width: 35px !important;
+    height: 35px !important;
+    color: rgba(255, 255, 255, 0.2) !important;
+    margin-top: -15px;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        box-shadow: 0 0 40px rgba(255, 0, 85, 0.6);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+    }
+}
+
+.warranty h3 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    font-weight: 800;
+}
+
+.warranty p {
+    font-size: 1.25rem;
+    max-width: 650px;
+    margin: 0 auto 3.5rem;
+    color: var(--text-muted);
+}
+
+.trust-icons-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.trust-icons-bottom span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.trust-icons-bottom i {
+    color: var(--primary-red);
+    width: 1.2em;
+    height: 1.2em;
+}
+
+/* Anvisa Section */
+.anvisa-section {
+    background-color: #3b0000;
+    padding: 6rem 0;
+    margin: 4rem 0;
+    border-radius: 20px;
+}
+
+.anvisa-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.anvisa-logo img {
+    width: 120px;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.anvisa-text h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+    color: var(--white);
+}
+
+.anvisa-text p {
+    font-size: 1rem;
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+
+
+/* Testimonials Section */
+.testimonials {
+    padding: 10rem 0;
+    background: radial-gradient(circle at 10% 50%, rgba(255, 0, 85, 0.05), transparent 40%);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.testimonial-card {
+    background: var(--card-bg);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-red);
+}
+
+.stars {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.author {
+    font-weight: 700;
+    color: var(--primary-red);
+    font-size: 0.9rem;
+}
+
+/* Infinite Scrolling Ticker */
+.ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, #1a1a1a, #2a000d, #1a1a1a);
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255, 0, 85, 0.2);
+    border-bottom: 1px solid rgba(255, 0, 85, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.ticker-content {
+    display: flex;
+    width: max-content;
+    animation: tickerLoop 40s linear infinite;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 3rem;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.ticker-item i {
+    color: var(--primary-red);
+    width: 18px;
+    height: 18px;
+}
+
+@keyframes tickerLoop {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-33.3333%);
+    }
+}
+
+/* Media Section - Light Theme Inversion */
+.media-section {
+    background: #ffffff;
+    padding: 12rem 0;
+    position: relative;
+    z-index: 5;
+}
+
+.media-section .section-title h2 {
+    color: #111111;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    margin-top: 5rem;
+}
+
+.media-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #f0f0f0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+.media-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+    border-color: rgba(255, 0, 85, 0.1);
+}
+
+.media-card:hover::before {
+    transform: scaleX(1);
+}
+
+.media-logo {
+    height: 45px;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+}
+
+.media-card:hover .media-logo {
+    transform: scale(1.1);
+}
+
+/* Specific Logo styles for realism on white */
+.logo-bem-estar {
+    font-weight: 900;
+    color: #7cb342;
+    font-size: 1.5rem;
+    text-transform: lowercase;
+}
+
+.logo-glamour {
+    font-family: 'serif';
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #111;
+    letter-spacing: -1px;
+}
+
+.logo-g1 {
+    font-weight: 900;
+    color: #c62828;
+    font-size: 2rem;
+}
+
+.logo-vogue {
+    font-family: 'serif';
+    font-weight: 900;
+    letter-spacing: 5px;
+    font-size: 1.5rem;
+    color: #111;
+}
+
+.logo-tua-saude {
+    color: #00bcd4;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 1.2rem;
+}
+
+.logo-r7 {
+    background: #0047bb;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.media-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #444444;
+    font-style: italic;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-red);
+    color: var(--primary-red);
+    padding: 1rem 2.5rem;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4rem;
+    display: inline-block;
+}
+
+.btn-outline:hover {
+    background: var(--primary-red);
+    color: white !important;
+    box-shadow: 0 10px 20px rgba(255, 0, 85, 0.2);
+}
+
+.media-card.reveal {
+    transition-delay: 0.1s;
+}
+
+.media-card:nth-child(2).reveal {
+    transition-delay: 0.2s;
+}
+
+.media-card:nth-child(3).reveal {
+    transition-delay: 0.3s;
+}
+
+.media-card:nth-child(4).reveal {
+    transition-delay: 0.4s;
+}
+
+.media-card:nth-child(5).reveal {
+    transition-delay: 0.5s;
+}
+
+.media-card:nth-child(6).reveal {
+    transition-delay: 0.6s;
+}
+
+@media (max-width: 968px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .media-card {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* Specific Section Adjustments */
+.hero {
+    padding: 16rem 0 12rem;
+}
+
+.formula-detailed {
+    padding: 12rem 0;
+}
+
+.benefits-section {
+    padding: 12rem 0;
+}
+
+.testimonials {
+    padding: 12rem 0;
+}
+
+.sales {
+    padding: 12rem 0;
+}
+
+
+.footer {
+    background-color: #0a0a0a;
+    padding: 4rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+.footer-social {
+    margin-bottom: 1rem;
+}
+
+.social-link {
+    color: var(--text-muted);
+    transition: var(--transition);
+    display: inline-flex;
+    padding: 0.5rem;
+}
+
+.social-link:hover {
+    color: var(--primary-red);
+    transform: translateY(-3px);
+}
+
+.social-link i {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.footer-info .cnpj {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 968px) {
+    .anvisa-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FAQ Section - Light Theme */
+.faq-section {
+    background-color: #f9f6f4;
+    /* Light cream background from image */
+    padding: 8rem 0;
+    color: #333;
+    position: relative;
+    z-index: 5;
+}
+
+.faq-section .subtitle {
+    display: block;
+    color: var(--primary-red);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.faq-section h2 {
+    color: #111;
+    margin-bottom: 5rem;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.faq-item {
+    background: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #444;
+    transition: var(--transition);
+}
+
+.faq-question i {
+    color: var(--primary-red);
+    width: 18px;
+    height: 18px;
+    transition: transform 0.4s ease;
+}
+
+.faq-item.active .faq-question {
+    color: var(--primary-red);
+}
+
+.faq-item.active i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fff;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 600px;
+    padding: 0 2rem 2rem;
+}
+
+.faq-answer p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.faq-answer ul {
+    list-style: disc;
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+    color: #666;
+}
+
+.faq-answer li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 968px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
